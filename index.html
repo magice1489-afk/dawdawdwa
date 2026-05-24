@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения, Ева!</title>
+    <!-- Подключаем Tailwind CSS для стилей -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts для красивого шрифта -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Библиотека для эффекта конфетти -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b, #090514);
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ff007a 0%, #7928ca 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative antialiased text-slate-200">
+
+    <!-- Задний фон с мягким свечением -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 left-1/3 w-[300px] h-[300px] bg-pink-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+    <!-- Основной контейнер -->
+    <div class="glass-card max-w-2xl w-full rounded-3xl p-8 md:p-12 text-center shadow-2xl relative z-10 opacity-0 transform translate-y-4 transition-all duration-1000 ease-out" id="main-card">
+        
+        <!-- Хештег / Класс -->
+        <span class="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-semibold tracking-wider text-purple-300 uppercase mb-6 backdrop-blur-md">
+            ✨ Спецвыпуск: 8 «Г»
+        </span>
+
+        <!-- Главный заголовок -->
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+            Ева, с <span class="text-gradient">15-летием!</span>
+        </h1>
+
+        <!-- Разделитель -->
+        <div class="w-16 h-1 bg-gradient-to-r filter drop-shadow-sm from-pink-500 to-purple-600 mx-auto rounded-full my-6"></div>
+
+        <!-- Поздравление -->
+        <div class="space-y-4 text-base md:text-lg text-slate-300 font-light leading-relaxed max-w-lg mx-auto">
+            <p>
+                Вот и наступили те самые <span class="text-white font-medium">15 лет</span> — время крутых историй, больших планов и абсолютной свободы в творчестве! 
+            </p>
+            <p>
+                Пусть этот год в <span class="text-purple-400 font-medium">8 «Г»</span> и дальше приносит только топовые моменты, верных друзей рядом и поменьше скучной рутины. Желаем легко добиваться всего, что ты задумываешь, сиять и оставаться такой же уникальной!
+            </p>
+        </div>
+
+        <!-- Интерактивная кнопка -->
+        <div class="mt-10">
+            <button onclick="triggerExplosion()" class="cursor-pointer relative group overflow-hidden px-8 py-4 bg-white text-black font-semibold rounded-2xl shadow-xl transition-all duration-300 hover:scale-105 active:scale-95">
+                <span class="relative z-10 flex items-center justify-center gap-2 text-sm">
+                    Нажми для сюрприза 🥳
+                </span>
+                <div class="absolute inset-0 bg-gradient-to-r from-pink-100 to-purple-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Анимация появления карточки при загрузке
+        window.addEventListener('DOMContentLoaded', () => {
+            const card = document.getElementById('main-card');
+            setTimeout(() => {
+                card.classList.remove('opacity-0', 'translate-y-4');
+            }, 200);
+            
+            // Автоматический праздничный салют на старте
+            setTimeout(triggerExplosion, 800);
+        });
+
+        // Функция взрыва конфетти
+        function triggerExplosion() {
+            // Эффект с двух сторон
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { x: 0.1, y: 0.8 },
+                colors: ['#ff007a', '#7928ca', '#ffffff', '#ff0055']
+            });
+            confetti({
+                particleCount: 80,
+                spread: 70,
+                origin: { x: 0.9, y: 0.8 },
+                colors: ['#ff007a', '#7928ca', '#ffffff', '#ff0055']
+            });
+        }
+    </script>
+</body>
+</html>
